@@ -40,9 +40,10 @@ def train(
     
         e=torch.randn_like(X)
         xt=torch.sqrt(alpha_bar[t])[:,None,None,None]*X+torch.sqrt(1-alpha_bar[t])[:,None,None,None]*e
+
+        optimizer.zero_grad(set_to_none=True)
         e_pred=ddpm(xt, t)
     
-        optimizer.zero_grad()
 
         loss=loss_fn(e, e_pred)
     
